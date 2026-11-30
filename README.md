@@ -7,6 +7,8 @@ a time with the math and an LLM-ready explanation beside each step.
 Open `index.html` directly in a browser — no server, no network, no
 dependencies. The demo capture loads automatically.
 
+![iolens demo](docs/demo.gif)
+
 ![iolens browser viewer](docs/screenshot.png)
 
 ## What it does
@@ -56,6 +58,11 @@ uv pip install --python .venv/bin/python torch --index-url https://download.pyto
 
 `./iolens` uses `.venv/bin/python` when present and falls back to `python3`.
 `./iolens test` runs the suite (Node + Python, no network).
+
+Deep link to a step: `index.html?step=3`.
+
+Read the [case study](docs/case-study.md) for a measured run on a 200k-event
+capture.
 
 The viewer also has **paste logs**: two textareas, same line format, no
 files needed.

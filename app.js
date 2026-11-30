@@ -539,6 +539,8 @@
     var demo = root.IOLENS_DEMO;
     if (demo) load(demo.A, demo.B, "demo A · Hello", "demo B · Hello!");
     else load([], [], "A", "B");
+    var step = parseInt(new URLSearchParams(location.search).get("step"), 10);
+    if (!isNaN(step)) select(step, true);
   }
 
   if (document.readyState === "loading") {
