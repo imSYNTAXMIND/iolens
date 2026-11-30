@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+py="$here/.venv/bin/python"; [ -x "$py" ] || py=python3
+case "${1:-}" in
+  view)  xdg-open "$here/index.html" ;;
+  tui)   shift; exec "$py" "$here/iolens_tui.py" "$@" ;;
+  diff)  shift; exec "$py" "$here/iolens.py" diff "$@" ;;
+  parse) shift; exec "$py" "$here/iolens.py" parse "$@" ;;
+  scan)  shift; exec "$py" "$here/cortex.py" scan "$@" ;;
+  train) shift; exec "$py" "$here/train_seq.py" "$@" ;;
+  test)  exec "$here/tests/run.sh" ;;
+  *) echo "usage: iolens {view|tui|diff|parse|scan|train|test} ..." ;;
+esac

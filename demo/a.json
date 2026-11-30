@@ -1,0 +1,131 @@
+{
+  "name": "demo/a.log",
+  "records": [
+    {
+      "t": 0.0,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 0,
+      "width": 1
+    },
+    {
+      "t": 0.01,
+      "op": "OUT",
+      "addr": "0x3fb",
+      "value": 128,
+      "width": 1
+    },
+    {
+      "t": 0.02,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 1,
+      "width": 1
+    },
+    {
+      "t": 0.03,
+      "op": "OUT",
+      "addr": "0x3f9",
+      "value": 0,
+      "width": 1
+    },
+    {
+      "t": 0.04,
+      "op": "OUT",
+      "addr": "0x3fb",
+      "value": 3,
+      "width": 1
+    },
+    {
+      "t": 0.05,
+      "op": "OUT",
+      "addr": "0x3fa",
+      "value": 1,
+      "width": 1
+    },
+    {
+      "t": 0.06,
+      "op": "OUT",
+      "addr": "0x3fb",
+      "value": 3,
+      "width": 1
+    },
+    {
+      "t": 0.1,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 72,
+      "width": 1
+    },
+    {
+      "t": 0.11,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 101,
+      "width": 1
+    },
+    {
+      "t": 0.12,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 108,
+      "width": 1
+    },
+    {
+      "t": 0.13,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 108,
+      "width": 1
+    },
+    {
+      "t": 0.14,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 111,
+      "width": 1
+    },
+    {
+      "t": 0.15,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 13,
+      "width": 1
+    },
+    {
+      "t": 0.16,
+      "op": "OUT",
+      "addr": "0x3f8",
+      "value": 10,
+      "width": 1
+    },
+    {
+      "t": 0.4,
+      "op": "MW",
+      "addr": "0xfee00000",
+      "value": 32,
+      "width": 4
+    },
+    {
+      "t": 0.41,
+      "op": "MW",
+      "addr": "0xfee00080",
+      "value": 0,
+      "width": 4
+    },
+    {
+      "t": 0.42,
+      "op": "MW",
+      "addr": "0xfee00300",
+      "value": 804096,
+      "width": 4
+    },
+    {
+      "t": 0.43,
+      "op": "MR",
+      "addr": "0xfee00030",
+      "value": 0,
+      "width": 4
+    }
+  ]
+}

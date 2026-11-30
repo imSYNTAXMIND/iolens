@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+kaggle/
+*.npy
+scores.json
+predictor.pt
+metrics.json
+*.log

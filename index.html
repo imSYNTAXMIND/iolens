@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iolens — hex port / MMIO diff</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo seg14">IO</div>
+    <div>
+      <h1>IOLENS</h1>
+      <p>port I/O &amp; MMIO captures · aligned · color-coded · one byte at a time</p>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="sw same"></span>same
+    <span class="sw value"></span>value
+    <span class="sw target"></span>retarget
+    <span class="sw onlyA"></span>only A
+    <span class="sw onlyB"></span>only B
+  </div>
+</header>
+
+<section class="toolbar">
+  <label class="file">A <input type="file" id="fileA" accept=".json,application/json"></label>
+  <label class="file">B <input type="file" id="fileB" accept=".json,application/json"></label>
+  <button id="togglePaste">paste logs</button>
+  <label class="chk"><input type="checkbox" id="onlyDiff"> only differences</label>
+  <span class="spacer"></span>
+  <button id="prev" title="previous (←)">◀</button>
+  <button id="play" title="play / pause (space)">▶</button>
+  <button id="next" title="next (→)">▶❘</button>
+  <span id="pos" class="pos">0 / 0</span>
+</section>
+
+<section id="pastePanel" class="paste" hidden>
+  <textarea id="pasteA" spellcheck="false" placeholder="0.000 OUT 0x3f8 0x41&#10;0.010 IN  0x3f8 0x00"></textarea>
+  <textarea id="pasteB" spellcheck="false" placeholder="0.000 OUT 0x3f8 0x41&#10;0.010 IN  0x3f8 0x00"></textarea>
+  <div class="pasteBtns">
+    <button id="parsePaste">parse both</button>
+    <span>format: <code>time OP ADDRESS VALUE</code> · # comments ignored</span>
+  </div>
+</section>
+
+<div id="timeline" class="timeline"></div>
+
+<main class="grid">
+  <section class="streams">
+    <div class="heads">
+      <span class="h a">A · <b id="nameA">A</b></span>
+      <span class="h idx">#</span>
+      <span class="h b">B · <b id="nameB">B</b></span>
+    </div>
+    <div id="rows" class="rows"></div>
+  </section>
+
+  <aside class="side">
+    <div class="card">
+      <h2>Step</h2>
+      <div class="readout"><span id="stepNum" class="seg7">000</span><span class="total" id="stepTotal">/ 019</span></div>
+      <div id="detail"></div>
+    </div>
+    <div class="card grow">
+      <h2>Explain</h2>
+      <div id="explain" class="explain"></div>
+      <div class="btns">
+        <button id="btnExplain">explain step</button>
+        <button id="btnAll">narrate all</button>
+        <button id="btnPrompt">LLM prompt</button>
+      </div>
+      <textarea id="promptBox" class="prompt" hidden spellcheck="false"></textarea>
+    </div>
+    <div class="card">
+      <h2>Math</h2>
+      <div id="stats"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <span>offline · no network · drop two JSON captures or paste logs</span>
+  <span>keys ← → · space</span>
+</footer>
+
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
